@@ -1,0 +1,17 @@
+From: Maple Freight Lines <ar@maple-freight.example>
+To: Accounts Payable <ap@sample-distributor.example>
+Subject: Freight invoice INV 99102
+Date: Wed, 21 Oct 2026 16:40:00 -0400
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Good afternoon,
+
+Freight charges for September shipments.
+Invoice: INV 99102
+Amount due: $2,315.75
+Due date: 2026-11-02
+
+Best,
+Maple Freight Lines

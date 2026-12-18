@@ -1,0 +1,15 @@
+From: Northline Supply Billing <billing@northline-supply.example>
+To: Accounts Payable <ap@sample-distributor.example>
+Subject: Invoice INV-20418
+Date: Mon, 19 Oct 2026 09:14:00 -0400
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi,
+
+Please find invoice INV-20418 for $18,284.50 for October supplies.
+Payment is due by November 15, 2026.
+
+Thanks,
+Northline Supply

@@ -1,0 +1,15 @@
+From: Lakeshore Office Supplies <orders@lakeshore-office.example>
+To: Accounts Payable <ap@sample-distributor.example>
+Subject: Invoice LOS-4410
+Date: Thu, 22 Oct 2026 08:05:00 -0400
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hi there,
+
+Invoice number LOS-4410 for toner and paper, total $612.40.
+Please pay on receipt.
+
+Thank you,
+Lakeshore Office Supplies
