@@ -36,6 +36,10 @@ class ExtractionTests(unittest.TestCase):
     def test_plain_invoice(self):
         self.check("01 northline-supply.eml", vendor="Northline Supply", invoice_no="INV-20418",
                    amount=18284.50, due=date(2026, 11, 15))
+        # the sender's "Billing", "Accounts" or "AR" is dropped, but only as a whole word
+        for sender, vendor in [("Harbourview AR", "Harbourview"), ("Cedar Freight", "Cedar Freight"),
+                               ("Polar Logistics Accounts", "Polar Logistics")]:
+            self.assertEqual(tool.email_vendor(sender, "", "Invoice attached."), vendor, sender)
 
     def test_terms_net_30_and_po(self):
         self.check("02 harbourview-packaging.eml", invoice_no="HP-7731", po_no="PO-55120",

@@ -676,7 +676,8 @@ def email_vendor(from_name: str, from_domain: str, text: str) -> str:
         return m[1].strip()
     name = re.sub(r"\s+via\s+\S.*$", "", from_name, flags=re.I)  # "Ridgeway Pallets via an invoicing service"
     if name:
-        return re.sub(r"\s*(billing|accounts|ar|invoices?)\b.*$", "", name, flags=re.I).strip() or name
+        # whole words only: "Northline Supply Billing" loses "Billing", "Cedar Freight" keeps its "ar"
+        return re.sub(r"\s*\b(billing|accounts|ar|invoices?)\b.*$", "", name, flags=re.I).strip() or name
     if from_domain:
         return from_domain.split(".")[0].replace("-", " ").title()
     return ""
