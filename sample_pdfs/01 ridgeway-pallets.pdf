@@ -1,0 +1,79 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 2170 >>
+stream
+BT /F2 20 Tf 56.00 728.00 Td (Ridgeway Pallets Ltd.) Tj ET
+BT /F2 22 Tf 448.00 728.00 Td (INVOICE) Tj ET
+BT /F1 9 Tf 56.00 710.00 Td (18 Sample Mill Road, Sampletown ON) Tj ET
+BT /F1 9 Tf 56.00 698.00 Td (ar@ridgeway-pallets.example) Tj ET
+0.93 g 50 630 512 34 re f 0 g
+BT /F2 9 Tf 56.00 652.00 Td (Invoice #) Tj ET
+BT /F1 10 Tf 56.00 637.00 Td (RP-2026-118) Tj ET
+BT /F2 9 Tf 170.00 652.00 Td (Invoice date) Tj ET
+BT /F1 10 Tf 170.00 637.00 Td (2026-10-28) Tj ET
+BT /F2 9 Tf 280.00 652.00 Td (Due date) Tj ET
+BT /F1 10 Tf 280.00 637.00 Td (2026-11-27) Tj ET
+BT /F2 9 Tf 390.00 652.00 Td (Terms) Tj ET
+BT /F1 10 Tf 390.00 637.00 Td (Net 30) Tj ET
+BT /F2 9 Tf 480.00 652.00 Td (PO #) Tj ET
+BT /F1 10 Tf 480.00 637.00 Td (PO-48812) Tj ET
+BT /F2 9 Tf 56.00 600.00 Td (Bill to) Tj ET
+BT /F1 10 Tf 56.00 586.00 Td (Sample Distribution Inc.) Tj ET
+BT /F1 10 Tf 56.00 573.00 Td (400 Example Parkway, Sampleville ON) Tj ET
+BT /F2 9 Tf 56.00 530.00 Td (Description) Tj ET
+BT /F2 9 Tf 334.00 530.00 Td (Qty) Tj ET
+BT /F2 9 Tf 404.00 530.00 Td (Unit price) Tj ET
+BT /F2 9 Tf 522.00 530.00 Td (Amount) Tj ET
+0.6 w 56 524 m 556 524 l S
+BT /F1 10 Tf 56.00 508.00 Td (48x40 pallets, heat treated) Tj ET
+BT /F1 10 Tf 333.32 508.00 Td (120) Tj ET
+BT /F1 10 Tf 420.98 508.00 Td (14.50) Tj ET
+BT /F1 10 Tf 517.08 508.00 Td (1,740.00) Tj ET
+BT /F1 10 Tf 56.00 492.00 Td (Pallet repairs) Tj ET
+BT /F1 10 Tf 338.88 492.00 Td (30) Tj ET
+BT /F1 10 Tf 426.54 492.00 Td (6.00) Tj ET
+BT /F1 10 Tf 525.42 492.00 Td (180.00) Tj ET
+BT /F1 10 Tf 56.00 476.00 Td (Delivery to your dock) Tj ET
+BT /F1 10 Tf 344.44 476.00 Td (1) Tj ET
+BT /F1 10 Tf 420.98 476.00 Td (85.00) Tj ET
+BT /F1 10 Tf 530.98 476.00 Td (85.00) Tj ET
+0.6 w 380 452 m 556 452 l S
+BT /F1 10 Tf 380.00 436.00 Td (Subtotal) Tj ET
+BT /F1 10 Tf 517.08 436.00 Td (2,005.00) Tj ET
+BT /F1 10 Tf 380.00 420.00 Td (HST 13%) Tj ET
+BT /F1 10 Tf 525.42 420.00 Td (260.65) Tj ET
+BT /F2 11 Tf 380.00 402.00 Td (Total CAD) Tj ET
+BT /F2 11 Tf 513.19 402.00 Td (2,265.65) Tj ET
+BT /F1 9 Tf 56.00 352.00 Td (Thank you for your business. Payment by EFT or cheque.) Tj ET
+BT /F1 7 Tf 56.00 22.00 Td (Sample with invented data - not a real company.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000002536 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2672
+%%EOF

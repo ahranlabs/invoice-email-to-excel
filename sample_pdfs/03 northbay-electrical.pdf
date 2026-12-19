@@ -1,0 +1,97 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 1758 >>
+stream
+BT /F2 16 Tf 56.00 730.00 Td (NORTHBAY ELECTRICAL SUPPLY) Tj ET
+BT /F1 9 Tf 56.00 714.00 Td (2200 Example Boulevard, Sample City, NY) Tj ET
+BT /F2 20 Tf 452.00 674.00 Td (INVOICE) Tj ET
+BT /F2 9 Tf 56.00 642.00 Td (Invoice) Tj ET
+BT /F1 10 Tf 56.00 627.00 Td (NB-77120) Tj ET
+BT /F2 9 Tf 180.00 642.00 Td (Date) Tj ET
+BT /F1 10 Tf 180.00 627.00 Td (Oct 30, 2026) Tj ET
+BT /F2 9 Tf 300.00 642.00 Td (Terms) Tj ET
+BT /F1 10 Tf 300.00 627.00 Td (2/10 Net 30) Tj ET
+BT /F2 9 Tf 430.00 642.00 Td (PO Number) Tj ET
+BT /F1 10 Tf 430.00 627.00 Td (55871) Tj ET
+BT /F2 9 Tf 56.00 592.00 Td (Ship to) Tj ET
+BT /F1 10 Tf 56.00 578.00 Td (Sample Distribution Inc., Dock 4) Tj ET
+BT /F2 9 Tf 56.00 540.00 Td (Item) Tj ET
+BT /F2 9 Tf 120.00 540.00 Td (Description) Tj ET
+BT /F2 9 Tf 350.00 540.00 Td (Qty) Tj ET
+BT /F2 9 Tf 400.00 540.00 Td (Unit price) Tj ET
+BT /F2 9 Tf 522.00 540.00 Td (Amount) Tj ET
+0.6 w 56 534 m 556 534 l S
+BT /F1 10 Tf 56.00 518.00 Td (CB-20) Tj ET
+BT /F1 10 Tf 120.00 518.00 Td (Circuit breaker, 20 A) Tj ET
+BT /F1 10 Tf 354.88 518.00 Td (40) Tj ET
+BT /F1 10 Tf 420.98 518.00 Td (38.50) Tj ET
+BT /F1 10 Tf 517.08 518.00 Td (1,540.00) Tj ET
+BT /F1 10 Tf 56.00 502.00 Td (LT-4FT) Tj ET
+BT /F1 10 Tf 120.00 502.00 Td (LED tube, 4 ft) Tj ET
+BT /F1 10 Tf 349.32 502.00 Td (200) Tj ET
+BT /F1 10 Tf 426.54 502.00 Td (9.75) Tj ET
+BT /F1 10 Tf 517.08 502.00 Td (1,950.00) Tj ET
+BT /F1 10 Tf 56.00 486.00 Td (WR-12) Tj ET
+BT /F1 10 Tf 120.00 486.00 Td (Wire, 12 AWG, 250 ft roll) Tj ET
+BT /F1 10 Tf 360.44 486.00 Td (8) Tj ET
+BT /F1 10 Tf 415.42 486.00 Td (170.00) Tj ET
+BT /F1 10 Tf 517.08 486.00 Td (1,360.00) Tj ET
+BT /F1 9 Tf 56.00 452.00 Td (Continued on page 2) Tj ET
+BT /F1 7 Tf 56.00 22.00 Td (Sample with invented data - not a real company.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+7 0 obj
+<< /Length 889 >>
+stream
+BT /F1 9 Tf 56.00 730.00 Td (Northbay Electrical Supply - invoice NB-77120 - page 2 of 2) Tj ET
+BT /F1 10 Tf 380.00 682.00 Td (Subtotal) Tj ET
+BT /F1 10 Tf 511.52 682.00 Td ($4,850.00) Tj ET
+BT /F1 10 Tf 380.00 666.00 Td (Sales tax) Tj ET
+BT /F1 10 Tf 530.98 666.00 Td ($0.00) Tj ET
+BT /F1 10 Tf 380.00 650.00 Td (Freight) Tj ET
+BT /F1 10 Tf 519.86 650.00 Td ($145.00) Tj ET
+BT /F2 10 Tf 380.00 630.00 Td (Total \(USD\)) Tj ET
+BT /F2 10 Tf 511.52 630.00 Td ($4,995.00) Tj ET
+BT /F1 10 Tf 380.00 614.00 Td (Deposit received) Tj ET
+BT /F1 10 Tf 508.19 614.00 Td (-$1,000.00) Tj ET
+0.93 g 374 584 188 22 re f 0 g
+BT /F2 11 Tf 380.00 591.00 Td (Amount due \(USD\)) Tj ET
+BT /F2 11 Tf 507.07 591.00 Td ($3,995.00) Tj ET
+BT /F1 9 Tf 56.00 542.00 Td (2% discount if paid within 10 days of the invoice date.) Tj ET
+BT /F1 7 Tf 56.00 22.00 Td (Sample with invented data - not a real company.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000002130 00000 n 
+0000002266 00000 n 
+0000003206 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+3342
+%%EOF

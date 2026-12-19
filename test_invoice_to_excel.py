@@ -5,11 +5,25 @@ from datetime import date
 from pathlib import Path
 from unittest import mock
 
-from openpyxl import load_workbook
+from openpyxl import Workbook, load_workbook
 
 import invoice_to_excel as tool
+import make_sample_pdfs as samples
+from make_sample_pdfs import amount, text
 
 INBOX = Path(__file__).parent / "sample_inbox"
+PDFS = Path(__file__).parent / "sample_pdfs"
+
+
+def read(*lines, due="Due date: 2026-11-30"):
+    """Read a short invoice email, received on 2026-10-19."""
+    inv = tool.Invoice(source_file="test.eml", received=date(2026, 10, 19))
+    return tool.extract(inv, "Test Vendor", "test-vendor.example", "\n".join(["Subject: Invoice INV-1001", *lines, due]))
+
+
+def read_pdf_invoice(*pages):
+    """Read a PDF made of the given pages, each a list of steps from make_sample_pdfs."""
+    return tool.read_document(tool.Document("test.pdf", "test", samples.pdf_bytes(list(pages)), None))
 
 
 class ExtractionTests(unittest.TestCase):
@@ -182,6 +196,148 @@ class AmountTests(unittest.TestCase):
         self.assertEqual(self.read("Invoice INV-1002 is also open.", "Total: $565.00").missing, ["invoice number"])
 
 
+class TaxTests(unittest.TestCase):
+    def tax(self, *lines):
+        inv = read(*lines)
+        return inv.tax, [note for note in inv.notes if note.startswith("tax")], inv.doubts
+
+    def test_one_tax(self):
+        for lines in (["Subtotal: $500.00", "HST (13%): $65.00", "Total: $565.00"],
+                      ["Sub-total $500.00, HST $65.00, total $565.00"],
+                      ["The total is $565.00 (includes HST of $65.00)."],
+                      ["Subtotal\t$500.00", "Sales tax 13% on $500.00\t$65.00", "Total\t$565.00"]):
+            self.assertEqual(self.tax(*lines), (65.00, [], []), lines)
+
+    def test_two_taxes_are_added_up(self):
+        for lines in (["Subtotal: $500.00", "GST 5%: $25.00", "PST 7%: $35.00", "Total: $560.00"],
+                      ["GST: $25.00", "PST: $35.00", "Total tax: $60.00", "Total: $560.00"]):
+            self.assertEqual(self.tax(*lines), (60.00, ["tax GST 25.00 + PST 35.00"], []), lines)
+
+    def test_tax_named_without_its_amount(self):
+        for lines in (["Total (incl. 13% HST): $565.00"], ["Total incl. HST: $565.00"], ["HST # 123456789 RT0001"],
+                      ["Tax rate: 13%"], ["We charge tax at 13% on all orders over $100.00.", "Total: $565.00"]):
+            self.assertEqual(self.tax(*lines)[:2], (None, []), lines)
+
+    def test_unclear_tax_goes_to_review(self):
+        for lines in (["HST: $65.00, $70.00", "Total: $565.00"],
+                      ["GST: $25.00", "PST: $35.00", "Total tax: $65.00", "Total: $560.00"]):
+            self.assertEqual(self.tax(*lines), (None, [], ["tax not clear"]), lines)
+
+
+class TotalsTests(unittest.TestCase):
+    def test_totals_that_add_up(self):
+        for lines in (["Subtotal: $500.00", "Discount: -$50.00", "Shipping: $25.00", "HST: $61.75", "Total: $536.75"],
+                      ["Subtotal: $500.00", "Discount (10%): $50.00", "HST: $58.50", "Total: $508.50"],
+                      ["Subtotal: $500.00", "HST: $65.00", "Total: $565.00", "Deposit: $100.00", "Balance due: $465.00"],
+                      ["Total: $565.00"]):  # no subtotal, nothing to check
+            self.assertEqual(read(*lines).doubts, [], lines)
+
+    def test_totals_that_dont_add_up_go_to_review(self):
+        inv = read("Subtotal: $500.00", "HST: $65.00", "Total: $556.00")
+        self.assertEqual((inv.amount, inv.doubts),
+                         (556.00, ["totals don't add up: 565.00 expected, total says 556.00"]))
+
+
+class DateAndTermsTests(unittest.TestCase):
+    def test_invoice_date_in_any_format(self):
+        for line in ("Invoice date: 2026-10-15", "Date: Oct 15, 2026", "Dated 15 October 2026", "Issue date: 15-Oct-2026",
+                     "Invoice Date\t2026-10-15", "Date:\n2026-10-15"):
+            self.assertEqual(read(line).invoice_date, date(2026, 10, 15), line)
+
+    def test_day_or_month_first(self):
+        self.assertEqual(read("Invoice date: 25/10/2026").invoice_date, date(2026, 10, 25))
+        self.assertEqual(read("Invoice date: 10/25/2026").invoice_date, date(2026, 10, 25))
+        inv = read("Invoice date: 11/02/2026")
+        self.assertEqual((inv.invoice_date, inv.notes), (None, ["invoice date 11/02/2026 not clear (day or month first?)"]))
+        with mock.patch.object(tool, "DATE_ORDER", "DMY"):
+            self.assertEqual(read("Invoice date: 11/02/2026").invoice_date, date(2026, 2, 11))
+
+    def test_terms_count_from_the_invoice_date(self):
+        for terms, short in (("Terms: Net 30", "Net 30"), ("Terms: 2/10 Net 30", "2/10 Net 30"),
+                             ("Payment is due within 30 days.", "Net 30")):
+            inv = read("Invoice date: 2026-10-01", terms, "Total: $565.00", due="")
+            self.assertEqual((inv.terms, inv.due), (short, date(2026, 10, 31)), terms)
+        inv = read("Terms: Net 15", "Total: $565.00", due="")  # no invoice date: from the day the email came
+        self.assertEqual((inv.due, inv.notes[-1]), (date(2026, 11, 3), "due date: email date + 15 days"))
+
+    def test_due_on_receipt(self):
+        inv = read("Invoice date: 2026-10-01", "Due on receipt", "Total: $565.00", due="")
+        self.assertEqual((inv.terms, inv.due), ("Due on receipt", date(2026, 10, 1)))
+        inv = read("Please pay on receipt.", "Total: $565.00", due="")  # no invoice date: a person sets the due date
+        self.assertEqual((inv.terms, inv.due, inv.missing), ("Due on receipt", None, ["due date"]))
+
+    def test_dates_under_a_row_of_labels_are_never_swapped(self):
+        table = tool.html_to_text("<table><tr><th>Invoice date</th><th>Due date</th></tr>"
+                                  "<tr><td>2026-10-31</td><td>2026-11-30</td></tr></table>")
+        inv = read(table, "Total: $565.00", due="")
+        self.assertEqual((inv.invoice_date, inv.due), (None, None))
+
+
+class PdfTests(unittest.TestCase):
+    """The invented samples in sample_pdfs, each in another layout."""
+
+    def check(self, fname, **expected):
+        inv = tool.process_file(PDFS / fname)
+        for key, value in expected.items():
+            self.assertEqual(getattr(inv, key), value, f"{fname}: {key}")
+        return inv
+
+    def test_labels_over_values_and_a_table_of_items(self):
+        self.check("01 ridgeway-pallets.pdf", vendor="Ridgeway Pallets Ltd.", invoice_no="RP-2026-118",
+                   invoice_date=date(2026, 10, 28), po_no="PO-48812", amount=2265.65, tax=260.65, currency="CAD",
+                   terms="Net 30", due=date(2026, 11, 27), reasons=[])
+
+    def test_labels_beside_values_and_two_taxes(self):
+        inv = self.check("02 cobalt-cleaning.pdf", vendor="Cobalt Commercial Cleaning", invoice_no="CC-5521",
+                         invoice_date=date(2026, 11, 3), amount=1884.20, tax=199.20, currency="CAD", terms="Net 15",
+                         due=date(2026, 11, 18), reasons=[])
+        self.assertIn("tax GST 83.00 + PST 116.20", inv.notes)
+
+    def test_two_pages_in_us_dollars_after_a_deposit(self):
+        self.check("03 northbay-electrical.pdf", invoice_no="NB-77120", invoice_date=date(2026, 10, 30), po_no="PO-55871",
+                   amount=3995.00, tax=0.0, currency="USD", terms="2/10 Net 30", due=date(2026, 11, 29), reasons=[])
+
+    def test_totals_that_dont_add_up_go_to_review(self):
+        self.check("04 ironleaf-logistics.pdf", invoice_no="IL-40518", amount=1365.00, tax=156.00, due=date(2026, 12, 5),
+                   reasons=["totals don't add up: 1,356.00 expected, total says 1,365.00"])
+
+    def test_scan_goes_to_review(self):
+        self.check("05 granite-bay-staffing-scan.pdf", amount=None, reasons=["scanned PDF: no text to read (needs OCR)"])
+
+    def test_pdf_attached_to_an_email(self):
+        self.check("06 pinecrest-fuel.eml", source_file="06 pinecrest-fuel.eml > PF-30215.pdf", vendor="Pinecrest Fuel",
+                   received=date(2026, 11, 9), invoice_no="PF-30215", invoice_date=date(2026, 11, 8), amount=2320.66,
+                   tax=266.98, due=date(2026, 11, 18), reasons=[])
+
+
+class PdfLayoutTests(unittest.TestCase):
+    """Small PDFs with one difficulty each."""
+
+    def test_each_value_stays_with_its_own_label(self):
+        page = [text(56, 60, "Test Vendor Ltd.", 16, True)]
+        for x, label, value in ((56, "Due date", "2026-11-30"), (200, "Invoice date", "2026-10-31"),
+                                (340, "Invoice #", "TV-1001")):
+            page += [text(x, 120, label, 9, True), text(x, 135, value)]
+        page += [text(380, 200, "Total"), amount(556, 200, "$565.00")]
+        inv = read_pdf_invoice(page)
+        self.assertEqual((inv.vendor, inv.invoice_no, inv.invoice_date, inv.due, inv.amount),
+                         ("Test Vendor Ltd.", "TV-1001", date(2026, 10, 31), date(2026, 11, 30), 565.00))
+
+    def test_the_head_of_a_table_of_items_stays_one_row(self):
+        page = [text(56, 120, "Description", 9, True), text(300, 120, "Qty", 9, True), text(522, 120, "Amount", 9, True),
+                text(56, 135, "Freight"), text(300, 135, "1"), amount(556, 135, "565.00")]
+        self.assertEqual(tool.read_pdf(samples.pdf_bytes([page]))[0], "Description\tQty\tAmount\nFreight\t1\t565.00")
+
+    def test_the_vendor_is_the_biggest_name_at_the_top(self):
+        page = [text(56, 50, "INVOICE", 24, True), text(56, 80, "Test Vendor Ltd.", 14, True), text(56, 94, "12 Example Road", 9),
+                text(56, 140, "Bill to", 9, True), text(56, 154, "Sample Customer Inc.")]
+        self.assertEqual(tool.read_pdf(samples.pdf_bytes([page]))[1], "Test Vendor Ltd.")
+
+    def test_a_file_that_is_not_a_pdf_goes_to_review(self):
+        inv = tool.read_document(tool.Document("broken.pdf", "test", b"not a PDF at all", None))
+        self.assertEqual(inv.reasons, ["PDF could not be opened (damaged or password-protected)"])
+
+
 @mock.patch("builtins.print", lambda *args, **options: None)  # only the test results on the screen
 class RegisterTests(unittest.TestCase):
     def run_emails(self, folder, *emails):
@@ -223,6 +379,44 @@ class RegisterTests(unittest.TestCase):
             rows = self.run_emails(tmp, *([f"Invoice {number}", "Total: $565.00", "Due date: 2026-11-30"]
                                           for number in ("INV-2026-0415", "INV-2026-0416", "INV-2026-0416")))
             self.assertEqual([row["Invoice #"] for row in rows], ["INV-2026-0415", "INV-2026-0416"])
+
+    def test_pdf_samples_run_twice(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            reg = Path(tmp) / "AP_register.xlsx"
+            self.assertEqual(tool.run(PDFS, reg), 0)
+            self.assertEqual(tool.run(PDFS, reg), 0)  # the second run adds nothing
+            wb = load_workbook(reg)
+            rows = [dict(zip(tool.HEADERS, row)) for row in wb[tool.REGISTER_SHEET].iter_rows(min_row=2, values_only=True)]
+            self.assertEqual([(row["Invoice #"], row["Status"] == "Needs review") for row in rows],
+                             [("RP-2026-118", False), ("CC-5521", False), ("NB-77120", False), ("IL-40518", True),
+                              (None, True), ("PF-30215", False)])
+            log = list(wb[tool.LOG_SHEET].iter_rows(min_row=2, values_only=True))
+            self.assertEqual(log[6][1:4], ("07 ridgeway-pallets-copy.eml > RP-2026-118.pdf", "Skipped",
+                                           "file already processed (same file as 01 ridgeway-pallets.pdf)"))
+            self.assertEqual({row[2] for row in log[7:]}, {"Skipped"})
+
+    def test_options_for_currency_and_date_order(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(tool, "DEFAULT_CURRENCY", "CAD"), \
+                mock.patch.object(tool, "DATE_ORDER", ""):
+            (Path(tmp) / "1.eml").write_text("From: Test Vendor <ar@test-vendor.example>\nSubject: Invoice INV-1001\n\n"
+                                             "Total: $565.00\nDue date: 11/02/2026\n", encoding="utf-8")
+            reg = Path(tmp) / "AP_register.xlsx"
+            args = ["--inbox", tmp, "--register", str(reg), "--currency", "usd", "--date-order", "dmy"]
+            self.assertEqual(tool.main(args), 0)
+            row = dict(zip(tool.HEADERS, next(load_workbook(reg)[tool.REGISTER_SHEET].iter_rows(min_row=2, values_only=True))))
+            self.assertEqual((row["Currency"], row["Due date"].date()), ("USD", date(2026, 2, 11)))
+
+    def test_a_register_with_other_columns_is_left_alone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            reg = Path(tmp) / "AP_register.xlsx"
+            wb = Workbook()
+            wb.active.title = tool.REGISTER_SHEET
+            wb.active.append(["Received", "Vendor", "Invoice #", "PO #", "Amount"])  # made by an earlier version
+            wb.create_sheet(tool.LOG_SHEET).append(["Run at", "Source file", "Result", "Detail"])
+            wb.save(reg)
+            with self.assertRaises(SystemExit):
+                tool.run(INBOX, reg)
+            self.assertEqual(load_workbook(reg)[tool.REGISTER_SHEET].max_row, 1)
 
 
 if __name__ == "__main__":

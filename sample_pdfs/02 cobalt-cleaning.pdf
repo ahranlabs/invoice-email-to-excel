@@ -1,0 +1,67 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 1646 >>
+stream
+BT /F2 18 Tf 56.00 728.00 Td (Cobalt Commercial Cleaning) Tj ET
+BT /F1 9 Tf 56.00 710.00 Td (Unit 5, 880 Example Avenue, Sampleville BC) Tj ET
+BT /F1 9 Tf 56.00 698.00 Td (billing@cobalt-cleaning.example) Tj ET
+BT /F2 14 Tf 56.00 656.00 Td (INVOICE) Tj ET
+BT /F2 10 Tf 56.00 630.00 Td (Invoice No.:) Tj ET
+BT /F1 10 Tf 150.00 630.00 Td (CC-5521) Tj ET
+BT /F2 10 Tf 56.00 616.00 Td (Date:) Tj ET
+BT /F1 10 Tf 150.00 616.00 Td (November 3, 2026) Tj ET
+BT /F2 10 Tf 56.00 602.00 Td (Terms:) Tj ET
+BT /F1 10 Tf 150.00 602.00 Td (Net 15) Tj ET
+BT /F2 10 Tf 56.00 588.00 Td (Customer:) Tj ET
+BT /F1 10 Tf 150.00 588.00 Td (Sample Distribution Inc.) Tj ET
+BT /F2 9 Tf 56.00 552.00 Td (Service) Tj ET
+BT /F2 9 Tf 522.00 552.00 Td (Amount) Tj ET
+0.6 w 56 546 m 556 546 l S
+BT /F1 10 Tf 56.00 530.00 Td (Warehouse floor cleaning, October) Tj ET
+BT /F1 10 Tf 511.52 530.00 Td ($1,450.00) Tj ET
+BT /F1 10 Tf 56.00 514.00 Td (Washroom supplies) Tj ET
+BT /F1 10 Tf 519.86 514.00 Td ($210.00) Tj ET
+0.6 w 380 492 m 556 492 l S
+BT /F1 10 Tf 380.00 476.00 Td (Subtotal) Tj ET
+BT /F1 10 Tf 511.52 476.00 Td ($1,660.00) Tj ET
+BT /F1 10 Tf 380.00 460.00 Td (GST 5%) Tj ET
+BT /F1 10 Tf 525.42 460.00 Td ($83.00) Tj ET
+BT /F1 10 Tf 380.00 444.00 Td (PST 7%) Tj ET
+BT /F1 10 Tf 519.86 444.00 Td ($116.20) Tj ET
+BT /F1 10 Tf 380.00 428.00 Td (Supplies delivery) Tj ET
+BT /F1 10 Tf 525.42 428.00 Td ($25.00) Tj ET
+BT /F2 11 Tf 380.00 408.00 Td (Total) Tj ET
+BT /F2 11 Tf 507.07 408.00 Td ($1,884.20) Tj ET
+BT /F1 9 Tf 56.00 362.00 Td (Please pay within 15 days of the invoice date.) Tj ET
+BT /F1 7 Tf 56.00 22.00 Td (Sample with invented data - not a real company.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000002012 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2148
+%%EOF

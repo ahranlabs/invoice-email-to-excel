@@ -1,0 +1,75 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 2087 >>
+stream
+BT /F2 18 Tf 56.00 728.00 Td (Ironleaf Logistics Inc.) Tj ET
+BT /F1 9 Tf 56.00 710.00 Td (900 Sample Terminal Road, Sampleton ON) Tj ET
+BT /F2 10 Tf 56.00 668.00 Td (Bill to:) Tj ET
+BT /F2 10 Tf 350.00 668.00 Td (Invoice Number:) Tj ET
+BT /F1 10 Tf 470.00 668.00 Td (IL-40518) Tj ET
+BT /F1 10 Tf 56.00 654.00 Td (Sample Distribution Inc.) Tj ET
+BT /F2 10 Tf 350.00 654.00 Td (Invoice Date:) Tj ET
+BT /F1 10 Tf 470.00 654.00 Td (2026-11-05) Tj ET
+BT /F1 10 Tf 56.00 640.00 Td (400 Example Parkway) Tj ET
+BT /F2 10 Tf 350.00 640.00 Td (Due Date:) Tj ET
+BT /F1 10 Tf 470.00 640.00 Td (2026-12-05) Tj ET
+BT /F1 10 Tf 56.00 626.00 Td (Sampleville ON) Tj ET
+BT /F2 10 Tf 350.00 626.00 Td (Payment Terms:) Tj ET
+BT /F1 10 Tf 470.00 626.00 Td (Net 30) Tj ET
+BT /F2 9 Tf 56.00 582.00 Td (Date) Tj ET
+BT /F2 9 Tf 140.00 582.00 Td (Shipment) Tj ET
+BT /F2 9 Tf 230.00 582.00 Td (Route) Tj ET
+BT /F2 9 Tf 524.00 582.00 Td (Charge) Tj ET
+0.6 w 56 576 m 556 576 l S
+BT /F1 10 Tf 56.00 560.00 Td (2026-10-06) Tj ET
+BT /F1 10 Tf 140.00 560.00 Td (SHP-1102) Tj ET
+BT /F1 10 Tf 230.00 560.00 Td (Sampleton ON to Example City QC) Tj ET
+BT /F1 10 Tf 525.42 560.00 Td (450.00) Tj ET
+BT /F1 10 Tf 56.00 544.00 Td (2026-10-14) Tj ET
+BT /F1 10 Tf 140.00 544.00 Td (SHP-1137) Tj ET
+BT /F1 10 Tf 230.00 544.00 Td (Sampleton ON to Sample Harbour ON) Tj ET
+BT /F1 10 Tf 525.42 544.00 Td (380.00) Tj ET
+BT /F1 10 Tf 56.00 528.00 Td (2026-10-27) Tj ET
+BT /F1 10 Tf 140.00 528.00 Td (SHP-1180) Tj ET
+BT /F1 10 Tf 230.00 528.00 Td (Sampleton ON to Example Falls ON) Tj ET
+BT /F1 10 Tf 525.42 528.00 Td (370.00) Tj ET
+0.6 w 380 502 m 556 502 l S
+BT /F1 10 Tf 380.00 486.00 Td (Subtotal) Tj ET
+BT /F1 10 Tf 511.52 486.00 Td ($1,200.00) Tj ET
+BT /F1 10 Tf 380.00 470.00 Td (HST \(13%\)) Tj ET
+BT /F1 10 Tf 519.86 470.00 Td ($156.00) Tj ET
+BT /F2 11 Tf 380.00 452.00 Td (Total) Tj ET
+BT /F2 11 Tf 507.07 452.00 Td ($1,365.00) Tj ET
+BT /F1 9 Tf 56.00 412.00 Td (Remit to: Ironleaf Logistics Inc., 900 Sample Terminal Road, Sampleton ON) Tj ET
+BT /F1 7 Tf 56.00 22.00 Td (Sample with invented data - not a real company.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000002453 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2589
+%%EOF
